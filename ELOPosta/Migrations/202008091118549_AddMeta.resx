@@ -1,0 +1,126 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Target" xml:space="preserve">
+    <value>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</value>
+  </data>
+  <data name="DefaultSchema" xml:space="preserve">
+    <value>dbo</value>
+  </data>
+</root>

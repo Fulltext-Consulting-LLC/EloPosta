@@ -1,0 +1,113 @@
+﻿<Window x:Class="ELOPosta.gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:scm="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:local="clr-namespace:ELOPosta.gui"
+        Title="ELOPosta" mc:Ignorable="d" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+        Height="350" Width="626" Closing="Window_Closing" >
+    <Window.Resources>
+        <!-- Source=messagesOut, Path=DefaultView-->
+        <CollectionViewSource Source="{Binding}" x:Key="EnvelopeViewSource">
+            <!--<CollectionViewSource.GroupDescriptions>
+                <PropertyGroupDescription PropertyName="Envelope"/>
+            </CollectionViewSource.GroupDescriptions>-->
+        </CollectionViewSource>
+        <Style x:Key="EnvelopeGroupingStyle" TargetType="{x:Type GroupItem}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type GroupItem}">
+                        <Expander IsExpanded="True">
+                            <Expander.Header>
+                                <DockPanel Loaded="DockPanel_Loaded"><!---->
+                                    <!--<TextBox Text="{Binding Path=Name, Mode=OneWay}"/>-->
+                                    <TextBlock Text="Levelek a borítékban:"/>
+                                    <TextBox Text="{Binding Path=ItemCount, Mode=OneWay}"/>
+                                    <!--<TextBox Text="{Binding Items[0].Envelope}"/>-->
+                                </DockPanel>
+                            </Expander.Header>
+                            <Expander.Content>
+                                <ItemsPresenter />
+                            </Expander.Content>
+                        </Expander>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Row Style-->
+        <Style x:Key="RowStyle" TargetType="{x:Type DataGridRow}">
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="true">
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="BorderBrush" Value="Red"/>
+                    <Setter Property="ToolTip"
+              Value="{Binding RelativeSource={RelativeSource Self},
+                     Path=(Validation.Errors)[0].ErrorContent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid Loaded="Grid_Loaded">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="24"/>
+            <RowDefinition />
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+        <!--
+        <Menu Height="23" HorizontalAlignment="Left" Name="menu1" VerticalAlignment="Top" Width="503">
+            <MenuItem Header="Rendszer" />
+            <MenuItem Header="Súgó" />
+        </Menu>
+        -->
+        <DataGrid AutoGenerateColumns="False" Grid.Row="1" 
+                  Name="ELOdataGrid" VerticalAlignment="Top" DataContext="{Binding}" 
+                  ItemsSource="{Binding Source={StaticResource EnvelopeViewSource}}" 
+                  CanUserAddRows="False" KeyUp="ELOdataGrid_KeyUp"
+                  IsReadOnly="True" CanUserSortColumns="False" 
+                  VerticalScrollBarVisibility="Auto"
+                  ScrollViewer.CanContentScroll="True" 
+                  LoadingRow="ELOdataGrid_LoadingRow" EnableRowVirtualization="True" >
+            <!--  MinWidth="504" MinHeight="287" -->
+            <!-- UnloadingRow="ELOdataGrid_UnloadingRow" -->
+            <!-- RowBackground="{Binding RelativeSource={RelativeSource Self}, Path=CurrentItem, Converter={StaticResource greenedBackgroundBrush}}" -->
+            <!-- RowBackground="{Binding RelativeSource={RelativeSource Self}, Path=Items/CurrentItem, Converter={StaticResource greenedBackgroundBrush}}" -->
+            <!--<DataGrid.RowValidationRules>
+                <local:RowDataInfoValidationRule ValidationStep="RawProposedValue" />
+            </DataGrid.RowValidationRules>-->
+
+            <DataGrid.GroupStyle>
+                <GroupStyle ContainerStyle="{StaticResource EnvelopeGroupingStyle}"/>
+            </DataGrid.GroupStyle>
+            <DataGrid.RowStyle>
+                <Style TargetType="{x:Type DataGridRow}">
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="BorderBrush" Value="Blue" />
+                            <Setter Property="BorderThickness" Value="3" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+        <StackPanel Grid.Row="0" FlowDirection="LeftToRight" Orientation="Horizontal">
+            <Button Content="Gyűjt" Margin="2" Name="button1" VerticalAlignment="Top" Width="75" Click="button1_Click" />
+            <Button Content="+" Margin="2" Name="button2" VerticalAlignment="Top" Width="38" Click="button2_Click"/>
+            <Button Content="-" Margin="2" Name="button3" VerticalAlignment="Top" Width="38" Click="button3_Click"/>
+            <Separator Width="20"/>
+            <Button Content="Postakönyv" Margin="2" Name="btnexport" VerticalAlignment="Top" Width="75" Click="btnexport_Click" Visibility="{Binding postakonyvVisible}"/>
+            <Button Content="Elektronikus feladójegyzék" Margin="2" Name="btnefelj" VerticalAlignment="Top" Click="btnefelj_Click" Visibility="{Binding efejlVisible}"/>
+            <Button Content="Postázva" Margin="2" Name="button4" VerticalAlignment="Top" Width="75" Click="button4_Click" />
+            <Button Content="Ellenőrzés" Margin="2" Name="button5" VerticalAlignment="Top" Width="75" Click="button5_Click" />
+            <Button Content="I" Margin="2" Name="DB" VerticalAlignment="Top" Width="25" Click="InstallDbClick" Visibility="{Binding efejlVisible}" />
+        </StackPanel>
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <ProgressBar Width="120" Value="{Binding ProgressValue, NotifyOnSourceUpdated=True}" Maximum="{Binding ProgressMax, NotifyOnSourceUpdated=True}" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <Label Content="{Binding StatusMessage, NotifyOnSourceUpdated=True}" Padding="5,0" />
+            </StatusBarItem>
+        </StatusBar>
+        <!--<Button Content="Lassú" Height="24" HorizontalAlignment="Left" Margin="213,0,0,0" Name="button6" VerticalAlignment="Top" Width="38" Click="DeleteNotGreenedRowsAction"/>-->
+    </Grid>
+</Window>

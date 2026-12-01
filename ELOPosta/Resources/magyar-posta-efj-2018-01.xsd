@@ -1,0 +1,1492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2017 (x64) (http://www.altova.com) by Elcsel Loztam (Csellistak) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vc="http://www.w3.org/2007/XMLSchema-versioning" xmlns:ts="http://mprt.hu/EFJlevel" elementFormDefault="qualified" attributeFormDefault="unqualified" vc:minVersion="1.1">
+
+    <!--yyhhnn datumforma-->
+    <xs:simpleType name="st_shortdate">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([0-9]{2}((0[1-9])|(1[012]))((0[1-9])|([12][0-9])|(3[01])))?"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!--yyhhnn_hh24miss datumforma-->
+    <xs:simpleType name="st_shortdatetime">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([0-9]{2})((0[1-9])|(1[012]))((0[1-9])|([12][0-9])|(3[01]))_((0[0-9])|(1[0-9])|(2[0123]))([0-5][0-9])([0-5][0-9])"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="st_irszam_kot">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="st_irszam_opc">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="([0-9]{4})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!--meretek-->
+    <xs:simpleType name="st_meretek">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="0"/>
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="L"/>
+            <xs:enumeration value=""/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!--azonosito-->
+    <xs:simpleType name="st_azonosito">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="13" />
+            <xs:maxLength value="16" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!--kezb_mod-->
+    <xs:simpleType name="st_kezb_mod">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="PM"/>
+            <xs:enumeration value="HA"/>
+            <xs:enumeration value="RA"/>
+            <xs:enumeration value="PP"/>
+            <xs:enumeration value="CS"/>
+            <xs:enumeration value=""/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!--jegyzek_adatok -->
+    <xs:element name="jegyzek_adatok">
+        <xs:complexType>
+            <xs:sequence>
+                <!--efj_adatok START-->
+                <xs:element name="efj_adatok">
+                    <xs:complexType>
+                        <xs:all>
+                            <xs:element name="efj_zaras" type="st_shortdatetime">
+                                <xs:annotation>
+                                    <xs:documentation>EFJ zárás dátuma és időpontja</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="efj_szoftver">
+                                <xs:simpleType>
+                                    <xs:annotation>
+                                        <xs:documentation>Az elektronikus feladójegyzéket készítő neve, a szoftver neve és verziószáma</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="50"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="efj_tipus" id="efj_tipus" minOccurs="0" maxOccurs="1">
+                                <xs:simpleType>
+                                    <xs:annotation>
+                                        <xs:documentation>Feladás vagy előrejelzés. E / F (üres esetén F)</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:restriction base="xs:string">
+                                        <xs:enumeration value="E"/>
+                                        <xs:enumeration value="F"/>
+                                        <xs:enumeration value=""/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="efj_gyartokod" minOccurs="0" maxOccurs="1">
+                                <xs:simpleType>
+                                    <xs:annotation>
+                                        <xs:documentation>Az RKK küldeményazonosítóban szereplő ügyfélkód</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:restriction base="xs:string">
+                                        <xs:pattern value="([0-9]{0,4})*"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                            <xs:element name="efj_pre_id" minOccurs="0" maxOccurs="1">
+                                <xs:simpleType>
+                                    <xs:annotation>
+                                        <xs:documentation>F esetén töltendő, az E-s xml neve, speckóban rögzíteni, hogy a fájlnév max. 50 karakter</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:restriction base="xs:string">
+                                        <xs:maxLength value="50"/>
+                                    </xs:restriction>
+                                </xs:simpleType>
+                            </xs:element>
+                        </xs:all>
+                    </xs:complexType>
+                </xs:element>
+                <!--efj_adatok END-->
+                <!--jegyzek_adat START-->
+                <xs:element name="jegyzek_adat" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <!--ugyfel_adatok START-->
+                            <xs:element name="ugyfel_adatok">
+                                <xs:complexType>
+                                    <xs:all>
+                                        <xs:element name="felado_vevokod" minOccurs="1" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó (ügyfél) azonosító - szerződéses ügyfélnél marad a vevőkód, készpénzesnél technikai vevőkód</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[0-9]{10}"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_megallapodas" minOccurs="1" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Megállapodásszám (csak szerződéses ügyfeleknél)</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[0-9]{8}"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_nev" minOccurs="1" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Természetes, vagy jogi személy elnevezése, akivel szerződéses jogviszonyban állunk.</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:minLength value="1"/>
+                                                    <xs:maxLength value="150"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_irsz" type="st_irszam_kot" minOccurs="1" maxOccurs="1">
+                                            <xs:annotation>
+                                                <xs:documentation>Feladó postai irányítószáma</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="felado_hely" minOccurs="1" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó helység</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:minLength value="2"/>
+                                                    <xs:maxLength value="35"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_kozterulet_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó közterület név</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_kozterulet_jelleg" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Közterület jellege (pl. utca, út, tér)</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_hazszam" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó házszám</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="30"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_epulet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó épület</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_lepcsohaz" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó lépcsőház</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_emelet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó emelet</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_ajto" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó ajtó</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_postafiok" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó postafiók száma</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_cim_id" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladói cím azonosítója</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="kezdoallas" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Bérmentesítő-gép kezdő állása</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[0-9]{0,10}"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="zaroallas" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Bérmentesítő-gép záró állása</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[0-9]{0,10}"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="engedelyszam" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>A posta által megadott Bevizsgálási engedély száma</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="100"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="feladas_vissza" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>A felvétel megtörténte után a feladási adatok visszaküldésének módja: készpénzes és szerződéses feladó is megadhatja. Készpénzesek választhatnak: elektronikusan/papír alapon/mindkét módon kérik vissza. </xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[1-9]?"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_email" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó e-mail cím</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="60"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="felado_telefon" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó telefon</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="13"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="varhato_feladas_posta" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Tervezett feladási hely</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="6"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="bekuldes_datuma" type="st_shortdate" minOccurs="0" maxOccurs="1">
+                                            <xs:annotation>
+                                                <xs:documentation>EFJ beküldésének napja</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="varhato_feladas_datum" type="st_shortdate" minOccurs="0" maxOccurs="1">
+                                            <xs:annotation>
+                                                <xs:documentation>Feladás tervezett időpontja </xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="felado_megjegyzes" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Feladó szabadon töltheti, pl.: a feladás adatokat tartalmazó fájl neve</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="50"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="konszolidator_feladas" minOccurs="0">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Igen/Nem</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="I"/>
+                                                    <xs:enumeration value="N"/>
+                                                    <xs:enumeration value=""/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="teruleti_tarifa" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>
+                                                        Területi tarifa esetén kötelező, értéke: TERT, CHS tarifa esetén: CHST
+                                                    </xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:enumeration value="TERT"/>
+                                                    <xs:enumeration value="CHST"/>
+                                                    <xs:enumeration value=""/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="kezbesitesi_statisztika" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Lehetséges verziók: 1. postai szerver 2. külső szerver (ügyfélé) 3. e-mail-ben küldünk egy linket 4. SMS-ben küldünk linket 5. mobil app(?). Ezeken kívül kérünk még fenntartani néhány kódot (minimum 3-at), arra az esetre, ha más opció is felmerül.</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:pattern value="[1-8]?"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Itt kell megadni, hogy kinek kell visszakézbesíteni (ha nem a feladónak).</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="150"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_irsz" type="st_irszam_opc" minOccurs="0" maxOccurs="1">
+                                            <xs:annotation>
+                                                <xs:documentation>Irányítószám</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_hely" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Helység</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="35"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_kozterulet_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési közterület neve</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_kozterulet_jelleg" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési közterület jelleg</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_hazszam" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési házszám</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="30"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_epulet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési épület</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_lepcsohaz" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési lépcsőház</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_emelet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési emelet</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_ajto" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesíési ajtó</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_postafiok" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési postafiók száma</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_postapont_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation/>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="100"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="visszakezb_nem_felado_cim_id" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Visszakézbesítési cím azonosítója</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <!--TV-->
+                                        <xs:element name="tv_cimzett_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett neve</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="150"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_irsz" type="st_irszam_opc" minOccurs="0" maxOccurs="1">
+                                            <xs:annotation>
+                                                <xs:documentation>Irányítószám</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_hely" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Helység</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="35"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_kozelebbi_cim" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett közelebbi cím</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_kozterulet_nev" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett közterület név</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_kozterulet_jelleg" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett közterület jelleg</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="80"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_hazszam" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett házszám</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="30"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_epulet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett épület</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_lepcsohaz" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett lépcsőház</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_emelet" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett emelet</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_ajto" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett ajtó</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_postafiok" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation>Címzett postafiók száma</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="10"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_email" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation/>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="60"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <xs:element name="tv_cimzett_tel" minOccurs="0" maxOccurs="1">
+                                            <xs:simpleType>
+                                                <xs:annotation>
+                                                    <xs:documentation/>
+                                                </xs:annotation>
+                                                <xs:restriction base="xs:string">
+                                                    <xs:maxLength value="13"/>
+                                                </xs:restriction>
+                                            </xs:simpleType>
+                                        </xs:element>
+                                        <!--TV-->
+                                    </xs:all>
+                                </xs:complexType>
+                            </xs:element>
+                            <!--ugyfel_adatok END-->
+                            <!--tomeges_adatok START-->
+                            <xs:element name="tomeges_adatok">
+                                <xs:complexType>
+                                    <xs:all>
+                                        <!--kozonseges_tetelek START-->
+                                        <xs:element name="kozonseges_tetelek" minOccurs="0" maxOccurs="1">
+                                            <xs:complexType>
+                                                <xs:choice maxOccurs="unbounded">
+                                                    <!--kozonseges_tetel START-->
+                                                    <xs:element name="kozonseges_tetel" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:all>
+                                                                <xs:element name="sorszam" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási tétel sorszáma, feladási tételenként 1-től kezdődően szigorúan egyesével növekvő</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[1-9][0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="alapszolg" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Küldeményfajta kódja</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="7" />
+                                                                            <xs:maxLength value="9" />
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="viszonylat" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Viszonylat</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="2" />
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="orszagkod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ország</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="([a-zA-Z]{2,3})?"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_irsz" type="st_irszam_opc" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Irányítószám (területi alapú díjazás esetén kötelező)</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="suly" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>A küldeményfajtára vonatkozó mindenkori díjszabás szerinti súlytar-tományok felső határa, nemzetközi reklámküldeménynél egy db küld. tényleges súlya grammban RKK-nál összesített adat.</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,5}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="darab" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Küldemény darabszám</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,6}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="kulonszolgok" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Többletszolgáltatások - RKK-nál csak elsőbbségi.</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="vakok_irasa" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>
+                                                                                Vakok írása jelzése, "1": vakok írása esetén kötelező,
+                                                                                "0": nem vakok írása op-cionális (Üzleti levél és üzleti DME esetén nem használható)
+                                                                            </xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:enumeration value="0"/>
+                                                                            <xs:enumeration value="1"/>
+                                                                            <xs:enumeration value=""/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="meret" type="st_meretek" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Küldeményméret jelzése - 0, 1 vagy L</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="dij" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási díj</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="potlapszam" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,2}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="gepre_alkalmassag" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Gépi feldolgozásra alkalmas küldemények jelölésére, K_FEL különszolgáltatás esetén kötelező </xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:enumeration value="G"/>
+                                                                            <xs:enumeration value=""/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                            </xs:all>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <!--kozonseges_tetel END-->
+                                                    <!--kozonseges_azon_tetel START-->
+                                                    <xs:element name="kozonseges_azon_tetel" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:all>
+                                                                <xs:element name="sorszam" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási tétel sorszáma</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[1-9][0-9]{0,8}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="alapszolg" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Küldeményfajta kódja</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="7" />
+                                                                            <xs:maxLength value="9" />
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="azonosito" type="st_azonosito" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Küldeményazonosító</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_orszagkod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Nemzetközi feladás esetén</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="([a-zA-Z]{2,3})?"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_nev" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett neve</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="1"/>
+                                                                            <xs:maxLength value="150"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_irsz" type="st_irszam_opc" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Irányítószám (RKK-hoz)</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_hely" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Helység</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="2"/>
+                                                                            <xs:maxLength value="35"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozelebbi_cim" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="60"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozterulet_nev" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett közterület név</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="80"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozterulet_jelleg" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett közterület jelleg</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="80"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_hazszam" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett házszám</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="30"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_epulet" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett épület</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_lepcsohaz" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett lépcsőház</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_emelet" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett emelet</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_ajto" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett ajtó</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_postafiok" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett postafiók száma</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_cim_id" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett címének azonosítója</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="postapont_nev" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="100"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="premium" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Tételes (prémium) kézbesítési adatszolgáltatást kér-e az ügyfél?</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="2"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="suly" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Darabsúly RKK-hoz</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,5}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="kulonszolgok" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>RKK-nál csak elsőbbségi</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="meret" type="st_meretek" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Küldeményméret jelzése - 0, 1 vagy L</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="dij" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási díj</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hibas_vonalkod_kezelese" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Vonalkód nem megfelelőség esetén az adott feladás hogyan kerüljön kezelésre</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="1"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="gepre_alkalmassag" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Gépi feldolgozásra alkalmas küldemények jelölésére, K_FEL különszolgáltatás esetén kötelező </xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:enumeration value="G"/>
+                                                                            <xs:enumeration value=""/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                            </xs:all>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <!--kozonseges_azon_tetel END-->
+                                                </xs:choice>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <!--kozonseges_tetelek END-->
+                                        <!--nyilvantartott_tetelek START-->
+                                        <xs:element name="nyilvantartott_tetelek" minOccurs="0" maxOccurs="1">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                    <!--nyilvantartott_tetel START-->
+                                                    <xs:element name="nyilvantartott_tetel" minOccurs="0" maxOccurs="unbounded">
+                                                        <xs:complexType>
+                                                            <xs:all>
+                                                                <xs:element name="sorszam" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási tétel sorszáma </xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[1-9][0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="azonosito" type="st_azonosito" minOccurs="1" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Küldeményazonosító szám XXX melléklet</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="alapszolg" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Küldeményfajta kódja</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="7" />
+                                                                            <xs:maxLength value="9" />
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="orszagkod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ország (nemzetközinél)</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="([a-zA-Z]{2,3})?"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="suly" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Súly vagy súlykategória</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,5}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="kulonszolgok" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Többletszolgáltatások</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="vakok_irasa" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Vakok írása jelzés</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:enumeration value="0"/>
+                                                                            <xs:enumeration value="1"/>
+                                                                            <xs:enumeration value=""/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="uv_osszeg" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>FKK/utánvétel összege</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="uv_lapid" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>FKK/utánvételi lap bizonylat azonosító száma</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,13}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="eny_osszeg" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Értéknyilvánítás összege</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="kezelesi_mod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Kezelési mód (csak értéknyilvánítás esetében) XXX melléklet</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="1" />
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="meret" type="st_meretek" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Küldeményméret jelzése - 0, 1 vagy L</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="kezb_mod" type="st_kezb_mod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Postán maradó esetén</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_nev" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett neve</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="2"/>
+                                                                            <xs:maxLength value="150"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_irsz" type="st_irszam_opc" minOccurs="0" maxOccurs="1">
+                                                                    <xs:annotation>
+                                                                        <xs:documentation>Irányítószám (területi alapú díjazáshoz + Reg. Egy. Köz. Levél-hez)</xs:documentation>
+                                                                    </xs:annotation>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_hely" minOccurs="1" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Helység</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:minLength value="2"/>
+                                                                            <xs:maxLength value="35"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozelebbi_cim" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="60"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozterulet_nev" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett közterület név</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="80"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_kozterulet_jelleg" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett közterület jelleg</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="80"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_hazszam" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett házszám</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="30"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_epulet" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett épület</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_lepcsohaz" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett lépcsőház</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_emelet" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett emelet</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_ajto" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett ajtó</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_postafiok" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett postafiók száma</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_cim_id" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett címének azonosítója</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_email" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett elektronikus címe</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="60"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="cimzett_telefon" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Címzett telefonszáma</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="13"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="postapont_nev" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="100"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="dij" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Feladási díj</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,9}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="potlapszam" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Pótlapszám</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[0-9]{0,2}"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="sajat_azonosito" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Saját azonosító, megjegyzés</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="50"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="gepre_alkalmassag" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Gépi feldolgozásra alkalmas küldemények jelölésére, K_FEL különszolgáltatás esetén kötelező </xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:enumeration value="G"/>
+                                                                            <xs:enumeration value=""/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="tv_mod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>TV visszaküldés módja</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:pattern value="[1-9]?"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="tv_sajat_jelzes" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél saját jelzése belföldi tértivevényhez</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="50"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="tv_vonalkod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél saját vonalkódja belföldi tértivevényhez</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="20"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="tv_vonalkod_tipus" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_iratszam" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél adja meg</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="20"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_irat_fajta" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél adja meg</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="50"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_sajat_jelzes" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél saját jelzése hivatalos irathoz</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="50"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_vonalkod" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Ügyfél saját vonalkódja hivatalos irathoz</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="50"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_vonalkod_tipus" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation/>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                                <xs:element name="hiv_ertesito" minOccurs="0" maxOccurs="1">
+                                                                    <xs:simpleType>
+                                                                        <xs:annotation>
+                                                                            <xs:documentation>Kizárólag hivatalos iratnál, a címzett távolléte esetén otthagyandó értesítés száma/betűjele. Kézbesítéshez szükséges információ, ügyfélnek visszaadni nem kell. Előre definiált készletből választhat az ügyfél.</xs:documentation>
+                                                                        </xs:annotation>
+                                                                        <xs:restriction base="xs:string">
+                                                                            <xs:maxLength value="10"/>
+                                                                        </xs:restriction>
+                                                                    </xs:simpleType>
+                                                                </xs:element>
+                                                            </xs:all>
+                                                        </xs:complexType>
+                                                    </xs:element>
+                                                    <!--nyilvantartott_tetel END-->
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <!--nyilvantartott_tetelek END-->
+                                    </xs:all>
+                                </xs:complexType>
+                            </xs:element>
+                            <!--tomeges_adatok END-->
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <!--jegyzek_adat END-->
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!--jegyzek_adatok END-->
+</xs:schema>

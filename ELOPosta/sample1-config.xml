@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+Prerequisites:
+  .Net 4.0 runtime
+  registered EloIxClient.dll
+  registered FirebirdSQL ADO.NET client DLL (v2.6)
+-->
+
+<Postazo>
+  <!-- 
+  General config
+    IXURL: ELO IndexServer URL
+    serviceUser: ELO user
+    servicePass: encrypted ELO password (ELOPosta.exe encrypt password)
+    language: ELO IX connection language code
+    country: ELO IX connection Country code
+    WinPaGDB: path to winpa database
+    version: database version (known: WinPA71, WinPA73, WinPA8, Excel, WinPASQL)
+    maxFoundEntry: search limit
+    ExcelFileIn: input excel file
+    ExcelFileOut: output file path & mask
+    SortOrder: ELO group names example:"DOCNO, ADDR_PO DESC, ADDR_NAME ASC"
+-->
+
+<!-- KONFIG: ELO SZERVER -->
+  <IXURL text="http://elosrv:9090/ix-dmsteszt/ix"/>
+  <serviceUser text="Rendszergazda"/>
+  <servicePass text="ZueBOjp6FtNbUv3oOVcN13G0Vdq4RjjCAowQPXW5MKw="/>
+  <language text="hu"/>
+  <country text="HU"/>
+<!-- KONFIG: postázó alrendszer WINPA FB/WINPA SQL/EXCEL -->
+  <!--WinPaGDB text="\\filesrv2\public\dmS_átadások\ELOposta_20150318_teszt\Winpa.GDB"/-->
+  <!-- WinPaGDB text="C:\temp\WinPASQL\Winpa9.GDB"/-->
+  <WinPaGDB server="localhost" database="c:\WinPASQL\Winpa.GDB" WinPaUserId="0" />
+  <!-- WinPaSQL server="SQL15" database="winpa" user="winpa" pwd="q2BTy7m1rAqhchNeizSYsUGW9Yeb/kLIEBg4UxkdFlU=" WinPaUserId="0" /-->
+  <!-- WinPaGDB server="SAP2352" database="\\SAP2352\public\dmS_átadások\ELOposta_20150318_teszt\Winpa.GDB" user="SYSDBA" pwd="heJ3DuEstOM+bMUvn+zgsdWkVIcSZd7sIxOt5oobBWU=" WinPaUserId="0" /-->
+  <!--WinPaSQL server="localhost" database="winpa" user="winpa" pwd="heJ3DuEstOM+bMUvn+zgsdWkVIcSZd7sIxOt5oobBWU=" WinPaUserId="0" /-->
+  <!--WinPaSQL url="Server=localhost;Database=winpa;Trusted_Connection=True" WinPaUserId="0" /-->
+  <!-- WinPaSQL server="localhost" database="" user="" pwd="" WinPaUserId=""/ -->
+  <version text="WinPA8"/>
+  <!-- version text="Excel"/ -->
+  <!--version text="WinPaSQL"/-->
+
+  <maxFoundEntry value="400"/>
+
+<!-- KONFIG: EXCEL POSTAKÖNYV SABLON -->
+  <ExcelFileIn text="c:\ELOPosta\postakönyv-EXCEL-ELO-ból.xls" firstEffectiveLine="12" lastEffectiveLine="24"/>
+  <ExcelFileOut text="c:\Postakönyv\Feladójegyzék_~DATE~.xls"/>
+
+  <SortOrder text="SENDCOMP, ADDR_CITY, ADDR_STR, ADDR_PO, FELADO_CEG"/>
+
+  <ControlField ___text="BARCODE" TRACKNO="TRACKNO" EXCLUDEFIELDNAME="POST_SZOLG" EXCLUDEVALUES="Ajánlott,Tértivevény" TrackNoRequiredMsg="Az előző borítékhoz Ragszám szükséges!\r\nOlvassa be újra az ELŐZŐ levél VONALKÓDJÁT és a hozzá tartozó RAGSZÁM-ot!" TrackNoUpdatesServiceFieldName="POST_SZOLG" TrackNoUpdatesServiceFrom="Normál" TrackNoUpdatesServiceTo="Tértivevény"/>
+
+  <search maskname="4 - Kimenő irat">
+    <searchfield name="DOCSTATUS" value="21 - Postázandó" />
+  </search>
+
+  <Fields>
+    <Field id="01" Req="O" Dir="I" ELOName="Envelope"                                       Visible="Group" maxLength="10" Order="0" NoAutoCopy="1"/>
+    <Field id="02" Req="K" Dir="E" ELOName="ObjId"     WinPaGDB="OBJ_ID"      ExcelCol=""   Visible="Detail" EloUniqueKey="True"/>
+    <Field id="03" Req="K" Dir="E" ELOName="SENDCOMP"  WinPaGDB="NEV"         ExcelCol="3"  Visible="True" maxLength="100" Order="4" />
+    <Field id="04" Req="K" Dir="E" ELOName="ADDR_CITY" WinPaGDB="TELEPULES"   ExcelCol="5"  Visible="True" maxLength="40" Order="2" />
+    <Field id="05" Req="K" Dir="E" ELOName="ADDR_STR"  WinPaGDB="CIM"         ExcelCol=""   Visible="True" maxLength="100" Order="3" />
+    <Field id="06" Req="K" Dir="E" ELOName="ADDR_PO"   WinPaGDB="IRSZ"        ExcelCol="4"  Visible="True" maxLength="10" Order="1" />
+    <Field id="07" Req="O" Dir="E" ELOName="BARCODE"   WinPaGDB="IKTATOSZAM"  ExcelCol=""  Visible="Detail" maxLength="100" onSendingJoinMultiEnvelope="\n"/>
+    <Field id="08" Req="O" Dir="P" ELOName="TRACKNO"   WinPaGDB="RAGSZAM"     ExcelCol="2" Visible="Detail" maxLength="255" NoAutoCopy="0" />
+    <Field id="09" Req="O" Dir="E" ELOName="POSTSERVICE"   WinPaGDB="SZOLGALTATASOK" ExcelCol="12" ExcelGrp="True" Visible="Detail" NoAutoCopy="1" Dictionary="ServiceDictionary"/>
+    <Field id="12" Req="K" Dir="S" ELOName="DOCSTATUS"  WinPaGDB="ALLAPOT" ExcelCol="" Visible="Detail" toPrePay="21 - Postázandó" processing="22 - Postázásra átvéve" PrePayed="23 - Kiküldve" NoAutoCopy="1">
+      <Processing ELOName="POST_DATE" value="%DATE%" />
+      <Processing ELOName="POST_USER" value="%USER%" />
+    </Field>
+    <Field id="13" Req="O" Dir="E" ELOName="MAP$POST_HELY"   WinPaGDB="RENDELTETESI_HELY" Visible="True" Dictionary="DestinationDictionary"/>
+    <Field id="14" Req="O" Dir="E" ELOName="MAP$ISOCOUNTRY"   WinPaGDB="ORSZAG_KOD" Visible="True" maxLength="3" />
+    <Field id="15" Req="O" Dir="E" ELOName="MAP$POSTA_UV"   WinPaGDB="UV_ERTEK" Visible="True" />
+    <Field id="16" Req="O" Dir="E" ELOName="FELADO_CEG"   WinPaGDB="KOLTSEGHELY_KOD" Visible="Detail" NoAutoCopy="1" Dictionary="DepartmentDictionary"/>
+    <Field id="17" Req="O" Dir="E" ELOName="MAP$POSTA_ENY"   WinPaGDB="ERTEKNY" Visible="True" />
+    <Field id="18" Req="O" Dir="E" ELOName="PARTNERID"   WinPaGDB="UGYFELAZONOSITO" Visible="True" maxLength="254" />
+    <Field id="19" Req="O" Dir="E" ELOName="MAP$POSTA_KJ"   WinPaGDB="KOZTERULET_JELLEG" Visible="True" maxLength="200" />
+    <Field id="20" Req="O" Dir="E" ELOName="MAP$POSTA_HAZSZAM"   WinPaGDB="HAZSZAM" Visible="True" maxLength="200" />
+    <Field id="21" Req="O" Dir="E" ELOName="MAP$POSTA_EPULET"   WinPaGDB="EPULET" Visible="True" maxLength="200" />
+    <Field id="22" Req="O" Dir="E" ELOName="MAP$POSTA_LEPCSOHAZ"   WinPaGDB="LEPCSOHAZ" Visible="True" maxLength="200" />
+    <Field id="23" Req="O" Dir="E" ELOName="MAP$POSTA_EMELET"   WinPaGDB="EMELET" Visible="True" maxLength="200" />
+    <Field id="24" Req="O" Dir="E" ELOName="MAP$POSTA_AJTO"   WinPaGDB="AJTO" Visible="True" maxLength="200" />
+    <Field id="25" Req="O" Dir="I" ELOName="Greened" Visible="False" Order="25" NoAutoCopy="1" />
+    <Field id="26" Req="O" Dir="E" ELOName="MAP$POSTA_POSTAFIOK"   WinPaGDB="POSTAFIOK" Visible="True" maxLength="200" />
+    <Field id="27" Req="O" Dir="E" ELOName="MAP$POSTA_CIM_ID"   WinPaGDB="CIM_ID" Visible="True" maxLength="200" />
+    <Field id="28" Req="O" Dir="E" ELOName="MAP$POSTA_EPOST_EMAIL"   WinPaGDB="EPOST_EMAIL" Visible="True" maxLength="60" />
+    <Field id="29" Req="O" Dir="E" ELOName="MAP$POSTA_EPOST_TEL"   WinPaGDB="EPOST_TEL" Visible="True" maxLength="20" />
+  </Fields>
+
+  <AutoJoin />
+  <WFAddressDictionary />
+
+  <ServiceDictionary>
+    <DictionaryElement ELOName="Normál" WinPaGDB="Normál" Excel="NODETAIL" />
+    <DictionaryElement ELOName="Elektronikus értesítés" WinPaGDB="K_EFF" />
+    <DictionaryElement ELOName="Expressz (csak külföldre)" WinPaGDB="EXP" />
+    <DictionaryElement ELOName="Ajánlott" WinPaGDB="AJ" />
+    <DictionaryElement ELOName="Elektronikus előrejelzés" WinPaGDB="E-ELO" />
+    <DictionaryElement ELOName="Tértivevényes" WinPaGDB="AJ,TV" />
+    <DictionaryElement ELOName="Személyesen" WinPaGDB="SK" />
+    <DictionaryElement ELOName="Utánvét=" WinPaGDB="UV=" />
+    <DictionaryElement ELOName="Gépi feldolgozásra nem alkalmas" WinPaGDB="NGK" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Egyedi áras" WinPaGDB="EAR" /-->
+    <DictionaryElement ELOName="Értéknyilvánítás=" WinPaGDB="ÉRTÉKNY" />
+    <DictionaryElement ELOName="Postai lezáró szolgáltatás" WinPaGDB="LEZÁR" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Elektronikus visszajelzés" WinPaGDB="E-VISSZA" /-->
+    <DictionaryElement ELOName="Hivatalos irat" WinPaGDB="HIV" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Normál - elsőbbségi" WinPaGDB="ELS" /-->
+    <!-- MEGSZÜNT DictionaryElement ELOName="Ajánlott - elsőbbségi" WinPaGDB="AJ, ELS" /-->
+    <DictionaryElement ELOName="Ajánlott - tértivevényes" WinPaGDB="AJ,TV" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="személyesen és ajánlott tértivevényesen" WinPaGDB="AJ,TV,SK" /-->
+    <!-- MEGSZÜNT DictionaryElement ELOName="Elsőbbségi - tértivevényes" WinPaGDB="ELS,TV" /-->
+    <DictionaryElement ELOName="Elektronikus tértivevény" WinPaGDB="K_ETV" />
+    <DictionaryElement ELOName="e-értesítés" WinPaGDB="K_EFF" />
+    <DictionaryElement ELOName="e-előrejelzés" WinPaGDB="K_EFC" />
+    <DictionaryElement ELOName="gépre alkalmas" WinPaGDB="K_FEL" />
+    <DictionaryElement ELOName="Amorf küldemény" WinPaGDB="K_AMF" />
+  </ServiceDictionary>
+
+  <MailTypeDictionary>
+    <DictionaryElement ELOName="Szabványlevél" WinPaGDB="SZL" />
+    <DictionaryElement ELOName="Egyéb levél" WinPaGDB="EL" />
+    <DictionaryElement ELOName="Szabványlevél elsőbbséggel" WinPaGDB="SZL_EL" />
+    <DictionaryElement ELOName="Egyéb levél elsőbbséggel" WinPaGDB="EL_EL" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Nyomtatvány" WinPaGDB="NYOMT" /-->
+    <DictionaryElement ELOName="Nyomtatvány" WinPaGDB="SZL" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Címzett reklámküldemény" WinPaGDB="DM" /-->
+    <DictionaryElement ELOName="Címzett reklámküldemény" WinPaGDB="SZL" />
+    <DictionaryElement ELOName="Levelezőlap" WinPaGDB="KL" />
+    <DictionaryElement ELOName="Csomag" WinPaGDB="CS" />
+    <!-- MEGSZÜNT DictionaryElement ELOName="Számlalevél" WinPaGDB="SZAMLALEV" /-->
+    <DictionaryElement ELOName="Számlalevél" WinPaGDB="SZL" />
+  </MailTypeDictionary>
+  <DepartmentDictionary>
+    <DictionaryElement ELOName="1" WinPaGDB="1" />
+  </DepartmentDictionary>
+  <DestinationDictionary>
+    <DictionaryElement ELOName="Belföld" WinPaGDB="BELFOLD" />
+	<DictionaryElement ELOName="Európa" WinPaGDB="EU" />
+	<DictionaryElement ELOName="Egyéb külföld" WinPaGDB="EKULF" />
+  </DestinationDictionary>	
+</Postazo>
+

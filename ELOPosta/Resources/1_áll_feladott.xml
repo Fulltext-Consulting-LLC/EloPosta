@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="Windows-1250"?>
+<jegyzek_adatok>
+<osszesitett_jegyzekid>IKR_8126</osszesitett_jegyzekid>
+<efj_adatok><efj_zaras>170512_160211</efj_zaras><efj_szoftver>1.1.1.1</efj_szoftver></efj_adatok>
+
+<jegyzek_adat>
+<jegyzekid>IKR_8141</jegyzekid>
+<ugyfel_adatok><felado_vevokod>3333333333</felado_vevokod>
+<felado_megallapodas>44444444</felado_megallapodas>
+<felado_nev>Teszt felado</felado_nev><felado_irsz>1000</felado_irsz><felado_hely>Budapest</felado_hely><felado_kozterulet_nev>Fő</felado_kozterulet_nev><felado_kozterulet_jelleg>utca</felado_kozterulet_jelleg><felado_hazszam>30</felado_hazszam><felado_epulet></felado_epulet><felado_lepcsohaz>A</felado_lepcsohaz><felado_emelet>3</felado_emelet><felado_ajto>14</felado_ajto><felado_postafiok></felado_postafiok><felado_cim_id></felado_cim_id>
+
+<kezdoallas>250700</kezdoallas><zaroallas>1000</zaroallas>
+<engedelyszam>Teszt_1</engedelyszam>
+<felado_email>teszt.felado@xy.hu</felado_email><felado_telefon>+3630-1234567</felado_telefon>
+<bekuldes_datuma>170512</bekuldes_datuma>
+<varhato_feladas_datum>170515</varhato_feladas_datum>
+<felado_megjegyzes>Teszt adat</felado_megjegyzes><konszolidator_feladas>N</konszolidator_feladas>
+</ugyfel_adatok>
+
+
+<tomeges_adatok>
+<kozonseges_tetelek>
+<kozonseges_tetel><sorszam>1</sorszam><alapszolg>A_111_LEV</alapszolg><viszonylat>T</viszonylat><cimzett_irsz></cimzett_irsz><suly>10</suly><darab>2200</darab><kulonszolgok>K_PRI,K_FEL</kulonszolgok><vakok_irasa>0</vakok_irasa><meret>1</meret><dij>110</dij><gepre_alkalmassag>G</gepre_alkalmassag><statusz>Rendben</statusz></kozonseges_tetel>
+<kozonseges_tetel><sorszam>2</sorszam><alapszolg>A_111_LEV</alapszolg><viszonylat>T</viszonylat><cimzett_irsz></cimzett_irsz><suly>50</suly><darab>5</darab><kulonszolgok>K_PRI</kulonszolgok><vakok_irasa>0</vakok_irasa><meret>0</meret><dij>210</dij><statusz>Rendben</statusz></kozonseges_tetel>
+<kozonseges_tetel><sorszam>3</sorszam><alapszolg>A_111_LEV</alapszolg><viszonylat>K1</viszonylat><cimzett_irsz></cimzett_irsz><suly>50</suly><darab>5</darab><kulonszolgok>K_PRI</kulonszolgok><vakok_irasa>0</vakok_irasa><meret>0</meret><dij>555</dij><statusz>Rendben</statusz></kozonseges_tetel></kozonseges_tetelek>
+<nyilvantartott_tetelek>
+<nyilvantartott_tetel><sorszam>4</sorszam><azonosito>RL11110000000013</azonosito><alapszolg>A_111_LEV</alapszolg><suly>25</suly><kulonszolgok>K_AJN,K_PRI</kulonszolgok><vakok_irasa>0</vakok_irasa><kezelesi_mod>2</kezelesi_mod><meret>1</meret><cimzett_nev>Teszt László</cimzett_nev><cimzett_irsz>1201</cimzett_irsz><cimzett_hely>Budapest</cimzett_hely><cimzett_kozelebbi_cim></cimzett_kozelebbi_cim><cimzett_kozterulet_nev>Kiss</cimzett_kozterulet_nev><cimzett_kozterulet_jelleg>út</cimzett_kozterulet_jelleg><cimzett_hazszam>2</cimzett_hazszam><cimzett_epulet></cimzett_epulet><cimzett_lepcsohaz></cimzett_lepcsohaz><cimzett_emelet></cimzett_emelet><cimzett_ajto></cimzett_ajto><cimzett_postafiok></cimzett_postafiok><cimzett_cim_id></cimzett_cim_id><dij>445</dij><statusz>Rendben</statusz></nyilvantartott_tetel>
+<nyilvantartott_tetel><sorszam>6</sorszam><azonosito>RL11110000000026</azonosito><alapszolg>A_15_HIV</alapszolg><suly>25</suly><kulonszolgok>K_AJN,K_TEV</kulonszolgok><vakok_irasa>0</vakok_irasa><kezelesi_mod>2</kezelesi_mod><meret>1</meret><cimzett_nev>Teszt Géza</cimzett_nev><cimzett_irsz>1111</cimzett_irsz><cimzett_hely>Budapest</cimzett_hely><cimzett_kozelebbi_cim></cimzett_kozelebbi_cim><cimzett_kozterulet_nev>Teszt</cimzett_kozterulet_nev><cimzett_kozterulet_jelleg>utca</cimzett_kozterulet_jelleg><cimzett_hazszam>10</cimzett_hazszam><cimzett_epulet></cimzett_epulet><cimzett_lepcsohaz></cimzett_lepcsohaz><cimzett_emelet></cimzett_emelet><cimzett_ajto></cimzett_ajto><cimzett_postafiok></cimzett_postafiok><cimzett_cim_id></cimzett_cim_id><dij>360</dij><statusz>Rendben</statusz></nyilvantartott_tetel>
+<nyilvantartott_tetel><sorszam>7</sorszam><azonosito>RR000000014HU</azonosito><alapszolg>A_111_LEV</alapszolg><orszagkod>DE</orszagkod><suly>15</suly><kulonszolgok>K_AJN,K_TEV,K_UVT,K_PRI</kulonszolgok><vakok_irasa>0</vakok_irasa><uv_osszeg>500</uv_osszeg><uv_lapid></uv_lapid><kezelesi_mod>2</kezelesi_mod><meret>1</meret><cimzett_nev>Külföldi Teszt</cimzett_nev><cimzett_irsz></cimzett_irsz><cimzett_hely>Berlin</cimzett_hely><cimzett_kozelebbi_cim>Berlin str 9</cimzett_kozelebbi_cim><dij>2105</dij><statusz>Rendben</statusz></nyilvantartott_tetel>
+<nyilvantartott_tetel><sorszam>5</sorszam><azonosito>EL11140000000013</azonosito><alapszolg>A_111_LEV</alapszolg><suly>25</suly><kulonszolgok>K_ENY,K_AJN,K_EFC</kulonszolgok><vakok_irasa>0</vakok_irasa><eny_osszeg>10000</eny_osszeg><kezelesi_mod>3</kezelesi_mod><meret>0</meret><cimzett_nev>Teszt Márton</cimzett_nev><cimzett_irsz>1201</cimzett_irsz><cimzett_hely>Budapest</cimzett_hely><cimzett_kozelebbi_cim></cimzett_kozelebbi_cim><cimzett_kozterulet_nev>Nagy</cimzett_kozterulet_nev><cimzett_kozterulet_jelleg>út</cimzett_kozterulet_jelleg><cimzett_hazszam>12</cimzett_hazszam><cimzett_epulet></cimzett_epulet><cimzett_lepcsohaz>A</cimzett_lepcsohaz><cimzett_emelet>1</cimzett_emelet><cimzett_ajto>2</cimzett_ajto><cimzett_postafiok></cimzett_postafiok><cimzett_cim_id></cimzett_cim_id><cimzett_email>teszt.teszt@teszt.hu</cimzett_email><dij>920</dij><statusz>Rendben</statusz></nyilvantartott_tetel>
+</nyilvantartott_tetelek>
+</tomeges_adatok>
+</jegyzek_adat>
+
+<dijrendezo_tetelek>
+<dijrendezo_tetel><sorszam>1</sorszam><kod>110113</kod><megnevezes>Egyéb felhasznált bérmentesítési díj (többlet)</megnevezes><osszeg>65</osszeg></dijrendezo_tetel>
+<dijrendezo_tetel><sorszam>2</sorszam><kod>110114</kod><megnevezes>Bérmentesítőgép díjhiány</megnevezes><osszeg>20</osszeg></dijrendezo_tetel>
+</dijrendezo_tetelek>
+
+<sap_cikkszam_osszesitesek>
+<osszesites><cikkszam>111534</cikkszam><megnevezes>LEV_ELS_30g_DB5000ig_PH_G</megnevezes><afakulcs>0 %</afakulcs><sapdb>2200</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>112323</cikkszam><megnevezes>LEV_ELS_50g_DB200ig_PH</megnevezes><afakulcs>0 %</afakulcs><sapdb>5</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>161577</cikkszam><megnevezes>Elsőbb.Nki.levp.egyéb eur.or.50g-ig</megnevezes><afakulcs>0 %</afakulcs><sapdb>5</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>112317</cikkszam><megnevezes>LEV_ELS_30g_DB200ig_PH</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>110077</cikkszam><megnevezes>Ajánlott szolgáltatás belföldre</megnevezes><afakulcs>0 %</afakulcs><sapdb>2</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>112344</cikkszam><megnevezes>LEV_KÖZ_50g_DB200ig_PH</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>119175</cikkszam><megnevezes>Értéknyilvánítás 10.000 Ft-ig levél</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>110559</cikkszam><megnevezes>E-előrejelz.Belf.levélküld.</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>113077</cikkszam><megnevezes>Hivatalos irat_2kg-ig</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>161575</cikkszam><megnevezes>Elsőbb.Nki.levp.egyéb eur.o.Szabv.20g-ig</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>161607</cikkszam><megnevezes>Ajánlott szolgáltatás Külföldre</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>161608</cikkszam><megnevezes>Tértivevény kszolg. külföldre levél</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+<osszesites><cikkszam>161611</cikkszam><megnevezes>Utánvételi díj külföldre levél</megnevezes><afakulcs>0 %</afakulcs><sapdb>1</sapdb><skalaertek>0</skalaertek><felarak></felarak></osszesites>
+</sap_cikkszam_osszesitesek>
+
+<felvetel_adatok><ph_gid>3</ph_gid>
+<jegyzek_azon>IKR_8126</jegyzek_azon>
+<beszallitas_datum>2017.05.15</beszallitas_datum>
+<beszallitas_ido>13:37:22</beszallitas_ido>
+<felv_datum>2017.05.15</felv_datum>
+<zaras_datum>2017.05.15</zaras_datum>
+</felvetel_adatok>
+</jegyzek_adatok>

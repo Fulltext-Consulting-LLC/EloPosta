@@ -1,0 +1,73 @@
+﻿TODO: MAP fields can be used in the logdb
+
+V2.8
+* ELO v11 compatibility
+
+
+V2.8
+* ELO-IX Version 8 required
+* complete refactoring of IX API calls, due to the obsolate ELO IXCient class
+* major refactoring of checkout-checkin structures
+* config.xml option <AllowMapData text="true" />
+* MAP fields can be used as address fields
+TODO: Config.xml: no more SQL commands in plain text
+TODO: DictionaryElement ADDR_STR="Pf.: 236" shall be replaced by split address
+TODO: unit tests for the new functions
+
+
+V2.7.1
+2016.12.12
+* join letters without tracking number
+
+V2.7
+2015.09.09
+* reference configuration changes:
+<!--    <Field id="02" Req="K" Dir="E" ELOName="ObjId"     WinPaGDB="OBJ_ID"      ExcelCol=""   Visible="Detail" EloUniqueKey="1"/> -->
+    <Field id="02" Req="K" Dir="E" ELOName="ObjId"     WinPaGDB="ELO_OBJID"      ExcelCol=""   Visible="Detail" EloUniqueKey="1"/>
+
+
+V2.6
+2015.03.09.
+* New feature: create external database log to allow reporting on specific documents and events
+* Detects if the ELO POST_DATE field is type of ISO-DATE. If so, the date is formatted as 'yyyymmdd' instead of local short date format
+
+V2.5.1 
+2014.02.25.
+* Bug: envelope search was dependant on ELO search options, if defaults changed that may affected the results. Fixed to search mode "AND"
+* code review of all ELO searches
+
+V2.5
+* Registration number field in winpa may contain multiple values in case of joint envelopes. New configuration parameter onSendingJoinMultiEnvelope
+  <Field id="07" Req="O" Dir="E" ELOName="BARCODE" WinPaGDB="IKTATOSZAM" ExcelCol="" Visible="Detail" maxLength="100" onSendingJoinMultiEnvelope="\n" />
+* Bug: During the addition of a new field to a keywording form, the procedure may replaced the 0.th field's value
+
+
+V2.4
+Can use MS-SQL server as Winpa backend database
+New configuration options
+
+V2.3
+2013.04.03. Sending / Sent status updates revised when TRACNO set externally (WinPa)
+2013.03.22.	TRACKNO/RAGSZAM field configuration revision
+2013.03.20.	DOCSTATUS ELO field can be renamed 
+
+V2.2
+2012.05.22. ControlItem configuration tag not required anymore
+
+2011.02.26. minor enhancements: FindClose function calls where needed
+
+V2.1
+2012.01.29. Excel export revision
+	New configuration items: 
+		<ServiceDictionary><DictionaryElement [...] Excel="NODETAIL"/>
+		<Fields><Field [...] ExcelGrp="True" [...]/>
+
+V2.0
+2011.06.06. New configuration items: 
+  <SortOrder text="SENDCOMP, ADDR_CITY, ADDR_STR" />
+  <ControlField text="BARCODE" />
+  <ServiceDictionary>
+  <MailTypeDictionary>
+
+V1.0 Beta RC1
+2011.02.01. First internal test release

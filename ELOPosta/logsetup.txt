@@ -1,0 +1,117 @@
+﻿create database ELOpostaLogTeszt
+go
+use ELOpostaLogTeszt
+BEGIN TRANSACTION
+SET QUOTED_IDENTIFIER ON
+SET ARITHABORT ON
+SET NUMERIC_ROUNDABORT OFF
+SET CONCAT_NULL_YIELDS_NULL ON
+SET ANSI_NULLS ON
+SET ANSI_PADDING ON
+SET ANSI_WARNINGS ON
+COMMIT
+BEGIN TRANSACTION
+create table dbo.z_eloposta_eventtype (
+	id int NOT NULL IDENTITY (1, 1),
+	event nchar(255) NULL
+	)  ON [PRIMARY]
+GO
+ALTER TABLE dbo.z_eloposta_eventtype ADD CONSTRAINT
+	PK_eloposta_eventtype_1 PRIMARY KEY CLUSTERED 
+	(
+	id
+	) WITH( STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+
+GO
+CREATE UNIQUE NONCLUSTERED INDEX IX_Eloposta_eventtype1 ON dbo.z_eloposta_eventtype
+	(
+	id
+	) WITH( STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+ALTER TABLE dbo.z_eloposta_eventtype SET (LOCK_ESCALATION = TABLE)
+GO
+COMMIT
+BEGIN TRANSACTION
+create table dbo.z_eloposta_logstatus (
+	id int NOT NULL IDENTITY (1, 1),
+	status nchar(255) NULL
+	)  ON [PRIMARY]
+GO
+ALTER TABLE dbo.z_eloposta_logstatus ADD CONSTRAINT
+	PK_Eloposta_logstatus PRIMARY KEY CLUSTERED 
+	(
+	id
+	) WITH( STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+
+GO
+CREATE UNIQUE NONCLUSTERED INDEX IX_Eloposta_logstatus1 ON dbo.z_eloposta_logstatus
+	(
+	id
+	) WITH( STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+ALTER TABLE dbo.z_eloposta_logstatus SET (LOCK_ESCALATION = TABLE)
+GO
+COMMIT
+go
+create table z_eloposta_log (
+[eventid] int not null,
+[statusid] int not null,
+[when] datetime,
+[workstation] varchar(255),
+[docid] varchar(255),
+[letterid] varchar(255)
+)
+BEGIN TRANSACTION
+GO
+ALTER TABLE dbo.z_eloposta_log ADD CONSTRAINT
+	FK_Table_1_z_eloposta_evenntype FOREIGN KEY
+	(
+	eventid
+	) REFERENCES dbo.z_eloposta_evenntype
+	(
+	id
+	) ON UPDATE  NO ACTION 
+	 ON DELETE  NO ACTION 
+ALTER TABLE dbo.z_eloposta_log ADD CONSTRAINT
+	FK_Table_1_z_eloposta_logstatus FOREIGN KEY
+	(
+	statusid
+	) REFERENCES dbo.z_eloposta_logstatus
+	(
+	id
+	) ON UPDATE  NO ACTION 
+	 ON DELETE  NO ACTION 
+	
+GO
+ALTER TABLE dbo.z_eloposta_log SET (LOCK_ESCALATION = TABLE)
+GO
+COMMIT
+insert into z_eloposta_logstatus values ('ismeretlen')
+insert into z_eloposta_logstatus values ('6 - Postázandó')
+insert into z_eloposta_logstatus values ('61 - Postázásra átvéve')
+insert into z_eloposta_logstatus values ('62 - Kiküldve')
+
+insert into z_eloposta_eventtype values ('ismeretlen')
+insert into z_eloposta_eventtype values ('vonalkód egyeztetés')
+insert into z_eloposta_eventtype values ('összevonás')
+insert into z_eloposta_eventtype values ('átadás postázónak')
+insert into z_eloposta_eventtype values ('postázva stástusz')
+
+COMMIT
+GO
+
+CREATE ROLE [eloposta_logger] AUTHORIZATION [db_owner]
+
+GRANT INSERT ON [dbo].[z_eloposta_log] TO [eloposta_logger]
+GO
+GRANT SELECT ON [dbo].[z_eloposta_logstatus] TO [eloposta_logger]
+GRANT SELECT ON [dbo].[z_eloposta_eventtype] TO [eloposta_logger]
+GRANT SELECT ON [dbo].[z_eloposta_log] TO [eloposta_logger]
+GO
+use master
+go
+CREATE LOGIN [TIGAZ\ELOpostaLogGroup] FROM WINDOWS WITH DEFAULT_DATABASE=[ELOpostaLogTeszt]
+GO
+USE [ELOpostaLogTeszt]
+CREATE USER [TIGAZ\ELOpostaLogGroup] FOR LOGIN [TIGAZ\ELOpostaLogGroup] 
+EXEC sp_addrolemember N'eloposta_logger', N'TIGAZ\ELOpostaLogGroup'
